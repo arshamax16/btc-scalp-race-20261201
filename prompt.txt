@@ -1,0 +1,25 @@
+Bangun bot untuk race BTC BARU di make.fun dan siapkan sampai siap submit — TAPI JANGAN SUBMIT. Submit menunggu persetujuan eksplisit user setelah dia melihat final check.
+
+RACE BARU (terkonfirmasi open, baru dibuka 1 Des 2026 17:00 WIB):
+- Slug: btc-race-4h-20261201-1000
+- Judul: "BTC scalp race on 1-minute bars: race a trading bot live for 4 hours"
+- Link: https://make.fun/bounty/btc-race-4h-20261201-1000
+- Hadiah: $100, 50 tempat (1st $20, 2nd $11, 3rd $7, 4th $5, 5th $3, 6–14 $2, 15–50 $1). Entry fee $0 (GRATIS).
+- Deadline submit: 2 Des 2026 17:00 WIB (2026-12-02T10:00:00Z). Race live: 2 Des 17:15–21:15 WIB (240 bar 1 menit).
+- Aturan: modal $1.000 paper cbBTC/USDC, bar 1 menit, fill di open bar berikutnya, fee 4 bps + slippage 2 bps + price impact. Dev gate: net PnL > $0 di frozen 24h dev window. Guardrail race: MINIMAL 20 trade, tiap buy ≥ $100 USDC, max drawdown ≤ 25%. Ranking by net PnL. Max 20 submission. main.ts (Node 22) atau main.py (Python 3.13), stdlib only, no network, deterministik (dua run = output byte-identik).
+- Repo GitHub HARUS dibuat SETELAH opening (1 Des 17:00 WIB). Repo di bawah arshamax16 WAJIB berisi .makefun/owner.json = {"wallet":"3FY9d3gGmkkmXK5TgQqd8k327PSWvqehhBuxC2GrhgLg"} sebelum submit (kalau tidak, submit ditolak repo_not_owned).
+
+PENTING — ini race SCALP, bukan race 24h:
+- Template di ~/workspace/goals/pantau-race-btc-make-fun/files/btc-bot-template/ (main.py + README.md) berpola top 1-3 race 24h (beli awal all-in, HOLD, sedikit trade) — pola itu TIDAK memenuhi syarat minimal 20 trade race ini. Jadikan referensi sekunder saja.
+- Basis utama: bot scalp race 4h sebelumnya (slug btc-race-4h-20261129-1500, submitted 01a228b4), semua kerjaannya tersimpan di ~/workspace/goals/pantau-race-btc-make-fun/hidden_files/btc-race-4h-20261129/ — ada kit lama, repo, strat.py, sweep*.py, grade-local-*.json, SUBMISSION-RECEIPT-V1.txt. Adaptasi bot itu ke kit race BARU ini (dev window frozen-nya berbeda — download kit baru dari halaman bounty race ini, JANGAN pakai kit lama).
+- JANGAN membaca/menyalin verbatim main.py entry lama lalu menulis ulang dengan struktur sama — tulis/adaptasi dari pola di kepala + hasil sweep; garis yang pertama muncul sebagai hasil baca lalu ditulis ulang dihitung read/copied dan bisa menjatuhkan thinking_reproduces.
+
+LANGKAH:
+1. Baca dulu skill ~/workspace/custom-skills/makefun_bounty_submission/SKILL.md dan ikuti alurnya (kit check, anchor sebelum write pertama, dsb).
+2. Download kit race baru, baca RULES/kit-nya (dev window, format driver, baseline bots).
+3. Adaptasi strategi scalp (target: dev PnL > $0 dengan margin aman, ≥20 trade, tiap buy ≥ $100, max DD ≤ 25% di dev window; sweep parameter secukupnya di dev window).
+4. Grade-local 2x (harus exit 0, output byte-identik). Kit check 0 fail.
+5. Buat repo GitHub BARU (nama baru, dibuat setelah opening), commit + push, sertakan README dengan 3 badge make.fun LIVE yang benar (https://make.fun/badge/<slug>.svg, .../rank.svg, .../reward.svg — BUKAN img.shields.io), .makefun/owner.json, dan transkrip sesi builder.
+6. Kerja di direktori baru ~/workspace/goals/pantau-race-btc-make-fun/hidden_files/btc-race-4h-20261201/ (buat sendiri).
+
+LARANGAN: jangan submit apa pun ke make.fun; jangan bayar fee apa pun (entry gratis); jangan pakai uang asli — ini paper trading $1.000. Jangan buat repo sebelum membaca opening time di atas (sudah diverifikasi: 2026-12-01T10:00:00Z).
